@@ -5,6 +5,10 @@ import './design-system.css';
 export const PipelineToolbar = () => {
     return (
         <div className="pipeline-toolbar">
+            <div className="pipeline-toolbar-header">
+                <h1 className="pipeline-toolbar-title">Pipeline Builder</h1>
+                <span className="pipeline-toolbar-subtitle">Drag nodes onto the canvas</span>
+            </div>
             <div className="pipeline-toolbar-row">
                 <DraggableNode type='customInput' label='Input' />
                 <DraggableNode type='llm' label='LLM' />

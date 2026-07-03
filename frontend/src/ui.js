@@ -1,6 +1,6 @@
 // frontend/src/ui.js
 import { useState, useRef, useCallback } from 'react';
-import ReactFlow, { Controls, Background, MiniMap } from 'reactflow';
+import ReactFlow, { Controls, Background, MiniMap, BackgroundVariant } from 'reactflow';
 import { useStore } from './store';
 import { shallow } from 'zustand/shallow';
 import { InputNode } from './nodes/inputNode';
@@ -28,6 +28,11 @@ const nodeTypes = {
   apiRequest: APIRequestNode,
   streamSource: StreamSourceNode,
   schemaValidator: SchemaValidatorNode,
+};
+
+const defaultEdgeOptions = {
+  type: 'default',
+  animated: true,
 };
 
 const selector = (state) => ({
@@ -88,20 +93,23 @@ export const PipelineUI = () => {
   }, []);
 
   return (
-    <>
-      <div ref={reactFlowWrapper} className="pipeline-canvas-wrapper">
-        <ReactFlow
-          nodes={nodes} edges={edges}
-          onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
-          onDrop={onDrop} onDragOver={onDragOver} onInit={setReactFlowInstance}
-          nodeTypes={nodeTypes} proOptions={proOptions}
-          snapGrid={[gridSize, gridSize]} connectionLineType='smoothstep'
-        >
-          <Background color="#2e3a52" gap={gridSize} />
-          <Controls />
-          <MiniMap />
-        </ReactFlow>
-      </div>
-    </>
+    <div ref={reactFlowWrapper} className="pipeline-canvas-wrapper">
+      <ReactFlow
+        nodes={nodes} edges={edges}
+        onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
+        onDrop={onDrop} onDragOver={onDragOver} onInit={setReactFlowInstance}
+        nodeTypes={nodeTypes} proOptions={proOptions}
+        defaultEdgeOptions={defaultEdgeOptions}
+        snapGrid={[gridSize, gridSize]} connectionLineType='smoothstep'
+      >
+        <Background variant={BackgroundVariant.Dots} color="#29334a" gap={gridSize} size={1.5} />
+        <Controls showInteractive={false} />
+        <MiniMap
+          nodeColor="#6d8dfa"
+          nodeStrokeWidth={0}
+          maskColor="rgba(11, 14, 22, 0.7)"
+        />
+      </ReactFlow>
+    </div>
   )
 }
